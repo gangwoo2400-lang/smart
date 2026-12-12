@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="./manifest.json" />
-  <title>스마트 입장 · 출석 대시보드</title>
+  <title>스마트 출석 · 퇴실 대시보드</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -38,7 +38,7 @@
     }
 
     .app {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 18px;
       display: grid;
@@ -71,18 +71,11 @@
       margin-top: 6px;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     button {
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 0.95rem;
+      padding: 10px 14px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
@@ -102,42 +95,37 @@
       background: var(--primary-hover);
     }
 
+    button.success {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    button.warning {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
     button.danger {
       background: rgba(239, 68, 68, 0.18);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
-    button.success {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .alert-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-weight: 600;
-    }
-
-    .alert-banner.show {
-      display: flex;
+    button.small {
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      border-radius: 10px;
     }
 
     .grid-main {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 360px 1fr;
       gap: 16px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .grid-main {
         grid-template-columns: 1fr;
       }
@@ -157,10 +145,9 @@
     }
 
     .card-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--muted);
-      letter-spacing: 0.02em;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
@@ -187,20 +174,38 @@
       margin-top: 4px;
     }
 
-    .notice-box {
+    .notice-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .notice-item {
       background: var(--surface-2);
       border-left: 4px solid var(--primary);
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 1rem;
-      line-height: 1.55;
+      padding: 12px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .notice-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .notice-item-text {
+      font-size: 0.96rem;
+      line-height: 1.5;
       white-space: pre-wrap;
-      min-height: 76px;
     }
 
     .members-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
     }
 
@@ -213,77 +218,68 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.1s ease;
     }
 
-    .member-card:hover {
-      border-color: rgba(96, 165, 250, 0.55);
-    }
-
-    .member-card:active {
-      transform: scale(0.98);
-    }
-
-    .member-card.checked {
+    .member-card.checked-in {
       border-color: rgba(16, 185, 129, 0.55);
       background: rgba(16, 185, 129, 0.08);
     }
 
-    .member-card.overdue {
-      border-color: rgba(239, 68, 68, 0.65);
-      background: rgba(239, 68, 68, 0.1);
+    .member-card.checked-out {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .face-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
     }
 
     .member-name {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
     }
 
-    .member-deadline {
-      font-size: 0.82rem;
+    .member-sub {
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .status-pill.waiting {
-      background: rgba(148, 163, 184, 0.16);
+    .logs-box {
+      font-size: 0.84rem;
       color: #cbd5e1;
-    }
-
-    .status-pill.checked {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-    }
-
-    .status-pill.overdue {
-      background: rgba(239, 68, 68, 0.22);
-      color: #fca5a5;
-    }
-
-    .member-time {
-      font-size: 0.82rem;
-      color: var(--muted);
+      display: grid;
+      gap: 4px;
       font-variant-numeric: tabular-nums;
+    }
+
+    .action-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
+      background: rgba(2, 6, 23, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -297,8 +293,8 @@
 
     .modal {
       width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
+      max-width: 600px;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -317,19 +313,44 @@
 
     .modal-header h3 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .camera-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+    }
+
+    video, canvas.preview-canvas {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #020617;
+      transform: scaleX(-1);
     }
 
     .pin-display {
-      font-size: 2rem;
+      font-size: 1.9rem;
       letter-spacing: 0.55em;
       text-align: center;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       font-weight: 800;
-      min-height: 62px;
     }
 
     .keypad {
@@ -339,8 +360,8 @@
     }
 
     .keypad button {
-      padding: 18px;
-      font-size: 1.35rem;
+      padding: 16px;
+      font-size: 1.3rem;
       border-radius: 14px;
     }
 
@@ -361,8 +382,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.94rem;
       font-family: inherit;
     }
 
@@ -371,18 +392,41 @@
       border-color: transparent;
     }
 
-    .member-edit-row {
+    .member-admin-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr 0.9fr auto;
       gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    @media (max-width: 520px) {
-      .member-edit-row {
-        grid-template-columns: 1fr 1fr;
-      }
+    .member-admin-top {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .member-admin-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice-admin-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .toast {
@@ -392,7 +436,7 @@
       transform: translateX(-50%) translateY(20px);
       background: #1e293b;
       color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       padding: 12px 18px;
       border-radius: 12px;
       font-weight: 700;
@@ -415,15 +459,8 @@
         <div class="time" id="clockTime">00:00:00</div>
         <div class="date" id="clockDate">로딩 중...</div>
       </div>
-      <div class="topbar-actions">
-        <button id="btnAdmin">⚙️ 관리자 설정</button>
-      </div>
+      <button id="btnAdmin">⚙️ 관리자 설정</button>
     </header>
-
-    <div class="alert-banner" id="alertBanner">
-      <span id="alertBannerText">개인 마감 시간 경과! 미출석 인원이 있습니다.</span>
-      <button class="danger" id="btnResendAlert">알림 재전송</button>
-    </div>
 
     <main class="grid-main">
       <div class="left-stack">
@@ -435,48 +472,66 @@
         </section>
 
         <section class="card">
-          <div class="card-title"><span>📢 공지사항</span></div>
-          <div class="notice-box" id="noticeBox">등록된 공지사항이 없습니다.</div>
+          <div class="card-title">
+            <span>📢 공지사항</span>
+            <span id="noticeCount">0건</span>
+          </div>
+          <div class="notice-list" id="noticeList"></div>
         </section>
       </div>
 
       <section class="card">
         <div class="card-title">
-          <span>✅ 지정 인원 출석 (이름을 눌러 PIN 입력)</span>
-          <span id="attendanceSummary">0 / 0 출석</span>
+          <span>✅ 출석 / 퇴실 체크</span>
+          <span id="summaryText">0명 출석 · 0명 퇴실</span>
         </div>
         <div class="members-grid" id="membersGrid"></div>
       </section>
     </main>
   </div>
 
-  <!-- PIN 입력 모달 -->
-  <div class="modal-backdrop" id="pinModal">
+  <!-- 출석 / 퇴실 인증 모달 (얼굴인식 + PIN) -->
+  <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="pinModalTitle">출석 인증</h3>
-        <button id="closePinModal">닫기</button>
+        <h3 id="authModalTitle">본인 인증</h3>
+        <button id="closeAuthModal">닫기</button>
       </div>
-      <div id="pinModalSubtitle" style="color: var(--muted); font-size: 0.92rem;"></div>
-      <div class="pin-display" id="pinDisplay">••••</div>
-      <div class="keypad" id="keypad">
-        <button data-key="1">1</button>
-        <button data-key="2">2</button>
-        <button data-key="3">3</button>
-        <button data-key="4">4</button>
-        <button data-key="5">5</button>
-        <button data-key="6">6</button>
-        <button data-key="7">7</button>
-        <button data-key="8">8</button>
-        <button data-key="9">9</button>
-        <button data-key="clear">초기화</button>
-        <button data-key="0">0</button>
-        <button data-key="back">←</button>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabFace" class="primary">📷 얼굴인식</button>
+        <button type="button" id="tabPin">🔢 4자리 PIN</button>
+      </div>
+
+      <div id="faceAuthPanel" class="camera-box">
+        <video id="authVideo" autoplay playsinline muted></video>
+        <div id="faceStatusText" style="font-size: 0.9rem; color: var(--muted); text-align: center;">
+          얼굴을 카메라 중앙에 맞추고 촬영/인식 버튼을 누르세요.
+        </div>
+        <button type="button" class="success" id="btnVerifyFace">얼굴 인식 및 처리</button>
+      </div>
+
+      <div id="pinAuthPanel" style="display: none; gap: 12px;" class="form-group">
+        <div class="pin-display" id="pinDisplay">○ ○ ○ ○</div>
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button>
+          <button data-key="2">2</button>
+          <button data-key="3">3</button>
+          <button data-key="4">4</button>
+          <button data-key="5">5</button>
+          <button data-key="6">6</button>
+          <button data-key="7">7</button>
+          <button data-key="8">8</button>
+          <button data-key="9">9</button>
+          <button data-key="clear">초기화</button>
+          <button data-key="0">0</button>
+          <button data-key="back">←</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 관리자 로그인 / 설정 모달 -->
+  <!-- 관리자 설정 모달 -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <div class="modal-header">
@@ -490,10 +545,15 @@
         <button class="primary" id="btnAdminLogin" style="margin-top: 6px;">확인</button>
       </div>
 
-      <div id="adminSettingsView" style="display: none; gap: 14px;" class="form-group">
+      <div id="adminSettingsView" style="display: none; gap: 16px;" class="form-group">
+        <div class="form-group">
+          <label for="cfgWebhook">디스코드 웹훅 URL (출석·퇴실·공지 알림 전송용)</label>
+          <input type="url" id="cfgWebhook" placeholder="https://discord.com/api/webhooks/..." />
+        </div>
+
         <div class="form-group">
           <label for="cfgDdayTitle">D-DAY 제목</label>
-          <input type="text" id="cfgDdayTitle" placeholder="예: 프로젝트 마감" />
+          <input type="text" id="cfgDdayTitle" />
         </div>
 
         <div class="form-group">
@@ -502,19 +562,18 @@
         </div>
 
         <div class="form-group">
-          <label for="cfgNotice">공지사항</label>
-          <textarea id="cfgNotice" rows="3" placeholder="출입/입장 안내 사항을 입력하세요."></textarea>
+          <label>공지사항 목록 (추가 시 디스코드 전송 가능)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="newNoticeInput" placeholder="새 공지 내용을 입력하세요" />
+            <button type="button" class="primary" id="btnAddNotice">추가+전송</button>
+          </div>
+          <div id="adminNoticeList" style="margin-top: 8px;"></div>
         </div>
 
         <div class="form-group">
-          <label>지정 인원 (이름 / 4자리 PIN / 개인 마감 시간)</label>
-          <div id="memberEditList"></div>
+          <label>지정 인원 (이름 / 4자리 PIN / 얼굴 등록)</label>
+          <div id="memberAdminList"></div>
           <button type="button" id="btnAddMember">+ 인원 추가</button>
-        </div>
-
-        <div class="form-group">
-          <label for="cfgWebhook">미출석 알림 웹훅 URL (Discord / Slack)</label>
-          <input type="url" id="cfgWebhook" placeholder="https://discord.com/api/webhooks/..." />
         </div>
 
         <div class="form-group">
@@ -522,25 +581,46 @@
           <input type="text" id="cfgNewAdminPass" placeholder="변경하지 않으려면 비워두세요" />
         </div>
 
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="primary" id="btnSaveAdmin">저장 후 닫기</button>
-          <button class="success" id="btnResetToday">오늘 출석 기록 초기화</button>
+          <button class="success" id="btnResetToday">오늘 출·퇴실 기록 초기화</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- 얼굴 등록 모달 -->
+  <div class="modal-backdrop" id="enrollModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="enrollModalTitle">얼굴 등록</h3>
+        <button id="closeEnrollModal">닫기</button>
+      </div>
+      <div class="camera-box">
+        <video id="enrollVideo" autoplay playsinline muted></video>
+        <div style="font-size: 0.88rem; color: var(--muted); text-align: center;">
+          정면을 바라보고 얼굴 등록 버튼을 누르세요.
+        </div>
+        <button type="button" class="primary" id="btnCaptureEnroll">얼굴 사진 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="workCanvas" width="96" height="72" style="display: none;"></canvas>
+  <canvas id="photoCanvas" width="160" height="120" style="display: none;"></canvas>
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "smart_entrance_dashboard_v2";
+    const STORAGE_KEY = "smart_attendance_face_discord_v1";
 
     function getTodayKey() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getNowTimeStr() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
     }
 
     function getDefaultTargetDate() {
@@ -551,34 +631,558 @@
 
     const defaultState = {
       adminPass: "0000",
+      webhookUrl: "",
       ddayTitle: "팀 프로젝트 발표",
       ddayDate: getDefaultTargetDate(),
-      notice: "지정된 개인 마감 시간 전에 PIN 번호로 출석을 완료해 주세요.",
-      webhookUrl: "",
-      members: [
-        { id: "m1", name: "김민수", pin: "1111", deadline: "09:00" },
-        { id: "m2", name: "이지은", pin: "2222", deadline: "09:30" },
-        { id: "m3", name: "박현우", pin: "3333", deadline: "10:00" }
+      notices: [
+        { id: "n1", text: "출석과 퇴실 시 본인 인증을 완료해 주세요.", createdAt: "오늘" }
       ],
-      recordsByDate: {},
-      alertSentByDate: {}
+      members: [
+        { id: "m1", name: "김민수", pin: "1111", faceData: null, faceSignature: null },
+        { id: "m2", name: "이지은", pin: "2222", faceData: null, faceSignature: null },
+        { id: "m3", name: "박현우", pin: "3333", faceData: null, faceSignature: null }
+      ],
+      recordsByDate: {}
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        const merged = {
+        const p = JSON.parse(raw);
+        return {
           ...structuredClone(defaultState),
-          ...parsed,
-          members: Array.isArray(parsed.members) && parsed.members.length
-            ? parsed.members.map((m, idx) => ({
-                id: m.id || `m_${idx + 1}`,
-                name: m.name || `인원 ${idx + 1}`,
-                pin: String(m.pin || "0000").slice(0, 4),
-                deadline: m.deadline || "09:00"
-              }))
+          ...p,
+          notices: Array.isArray(p.notices) ? p.notices : structuredClone(defaultState.notices),
+          members: Array.isArray(p.members) && p.members.length
+            ? p.members
             : structuredClone(defaultState.members)
         };
-        
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let activeStream = null;
+    let pendingAuth = null; // { memberId, action: 'in' | 'out' }
+    let pendingEnrollIndex = null;
+    let enteredPin = "";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    async function sendDiscord(message) {
+      const url = (state.webhookUrl || "").trim();
+      if (!url) {
+        showToast("디스코드 웹훅 URL이 설정되지 않아 알림을 보내지 못했습니다.");
+        return false;
+      }
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: message })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return true;
+      } catch {
+        showToast("디스코드 전송 실패: 웹훅 URL을 확인해 주세요.");
+        return false;
+      }
+    }
+
+    function updateClockAndDday() {
+      const now = new Date();
+      document.getElementById("clockTime").textContent = getNowTimeStr();
+      const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+      document.getElementById("clockDate").textContent =
+        `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${weekdays[now.getDay()]})`;
+
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [ty, tm, td] = (state.ddayDate || getDefaultTargetDate()).split("-").map(Number);
+      const targetMidnight = new Date(ty, (tm || 1) - 1, td || 1);
+      const diffDays = Math.round((targetMidnight - todayMidnight) / 86400000);
+
+      const badge = document.getElementById("ddayBadge");
+      if (diffDays > 0) badge.textContent = `D-${diffDays}`;
+      else if (diffDays === 0) badge.textContent = "D-DAY";
+      else badge.textContent = `D+${Math.abs(diffDays)}`;
+
+      document.getElementById("ddayLabel").textContent = state.ddayTitle || "목표 일정";
+      document.getElementById("ddayDateText").textContent = state.ddayDate || "";
+    }
+
+    function renderNotices() {
+      const list = document.getElementById("noticeList");
+      document.getElementById("noticeCount").textContent = `${state.notices.length}건`;
+      if (!state.notices.length) {
+        list.innerHTML = `<div class="notice-item"><div class="notice-item-text">등록된 공지사항이 없습니다.</div></div>`;
+        return;
+      }
+      list.innerHTML = state.notices.map((n, idx) => `
+        <div class="notice-item">
+          <div class="notice-item-head">
+            <span>#${idx + 1} · ${escapeHtml(n.createdAt || "")}</span>
+            <button type="button" class="small primary" onclick="resendNotice('${escapeHtml(n.id)}')">알림 재전송</button>
+          </div>
+          <div class="notice-item-text">${escapeHtml(n.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    window.resendNotice = async function(noticeId) {
+      const n = state.notices.find((item) => item.id === noticeId);
+      if (!n) return;
+      const ok = await sendDiscord(`📢 **[공지사항]**\n${n.text}`);
+      if (ok) showToast("디스코드로 공지 알림을 보냈습니다.");
+    };
+
+    function renderMembers() {
+      const today = getTodayKey();
+      const todayRecs = state.recordsByDate[today] || {};
+      const grid = document.getElementById("membersGrid");
+      grid.innerHTML = "";
+
+      let inCount = 0;
+      let outCount = 0;
+
+      state.members.forEach((m) => {
+        const rec = todayRecs[m.id] || {};
+        if (rec.checkIn) inCount++;
+        if (rec.checkOut) outCount++;
+
+        const card = document.createElement("div");
+        card.className = "member-card" + (rec.checkOut ? " checked-out" : rec.checkIn ? " checked-in" : "");
+
+        const avatarHtml = m.faceData
+          ? `<img class="face-avatar" src="${m.faceData}" alt="${escapeHtml(m.name)}" />`
+          : `<div class="face-avatar">👤</div>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="member-top">
+              ${avatarHtml}
+              <div>
+                <div class="member-name">${escapeHtml(m.name)}</div>
+                <div class="member-sub">${m.faceSignature ? "얼굴 등록됨 · PIN 가능" : "PIN 인증 (얼굴 미등록)"}</div>
+              </div>
+            </div>
+            <div class="logs-box" style="margin-top: 10px;">
+              <div>🟢 출석: ${rec.checkIn ? rec.checkIn : "미출석"}</div>
+              <div>🔴 퇴실: ${rec.checkOut ? rec.checkOut : "미퇴실"}</div>
+            </div>
+          </div>
+          <div class="action-pair">
+            <button type="button" class="success" data-action="in">출석</button>
+            <button type="button" class="warning" data-action="out">퇴실</button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="in"]').addEventListener("click", () => openAuthModal(m, "in"));
+        card.querySelector('[data-action="out"]').addEventListener("click", () => openAuthModal(m, "out"));
+        grid.appendChild(card);
+      });
+
+      document.getElementById("summaryText").textContent = `${inCount}명 출석 · ${outCount}명 퇴실`;
+    }
+
+    /* 카메라 제어 및 얼굴 특징 추출(그레이스케일 축소 벡터) */
+    async function startCamera(videoEl) {
+      stopCamera();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 320 }, height: { ideal: 240 } },
+          audio: false
+        });
+        activeStream = stream;
+        videoEl.srcObject = stream;
+        return true;
+      } catch {
+        showToast("카메라를 열 수 없습니다. 권한을 확인하거나 PIN을 사용해 주세요.");
+        return false;
+      }
+    }
+
+    function stopCamera() {
+      if (activeStream) {
+        activeStream.getTracks().forEach((t) => t.stop());
+        activeStream = null;
+      }
+    }
+
+    function extractFaceSignature(videoEl) {
+      const canvas = document.getElementById("workCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const gray = [];
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const g = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        gray.push(g);
+        sum += g;
+      }
+      const mean = sum / gray.length;
+      const norm = gray.map((v) => v - mean);
+      const mag = Math.sqrt(norm.reduce((acc, v) => acc + v * v, 0)) || 1;
+      return norm.map((v) => Number((v / mag).toFixed(4)));
+    }
+
+    function computeSimilarity(sigA, sigB) {
+      if (!Array.isArray(sigA) || !Array.isArray(sigB) || sigA.length !== sigB.length) return 0;
+      let dot = 0;
+      for (let i = 0; i < sigA.length; i++) dot += sigA[i] * sigB[i];
+      return dot; // 0~1 사이 유사도
+    }
+
+    /* 출석 / 퇴실 인증 */
+    async function openAuthModal(member, action) {
+      pendingAuth = { memberId: member.id, action };
+      enteredPin = "";
+      updatePinDisplay();
+
+      const actionLabel = action === "in" ? "출석" : "퇴실";
+      document.getElementById("authModalTitle").textContent = `${member.name} · ${actionLabel} 인증`;
+      document.getElementById("authModal").classList.add("open");
+
+      switchAuthTab("face");
+    }
+
+    async function switchAuthTab(mode) {
+      const isFace = mode === "face";
+      document.getElementById("tabFace").className = isFace ? "primary" : "";
+      document.getElementById("tabPin").className = !isFace ? "primary" : "";
+      document.getElementById("faceAuthPanel").style.display = isFace ? "grid" : "none";
+      document.getElementById("pinAuthPanel").style.display = !isFace ? "grid" : "none";
+
+      if (isFace) {
+        const member = state.members.find((m) => m.id === pendingAuth?.memberId);
+        document.getElementById("faceStatusText").textContent = member?.faceSignature
+          ? "등록된 얼굴과 비교합니다. 카메라를 정면으로 보세요."
+          : "아직 등록된 얼굴이 없습니다. 4자리 PIN 탭으로 인증해 주세요.";
+        await startCamera(document.getElementById("authVideo"));
+      } else {
+        stopCamera();
+      }
+    }
+
+    document.getElementById("tabFace").addEventListener("click", () => switchAuthTab("face"));
+    document.getElementById("tabPin").addEventListener("click", () => switchAuthTab("pin"));
+
+    document.getElementById("closeAuthModal").addEventListener("click", () => {
+      stopCamera();
+      pendingAuth = null;
+      document.getElementById("authModal").classList.remove("open");
+    });
+
+    document.getElementById("btnVerifyFace").addEventListener("click", async () => {
+      if (!pendingAuth) return;
+      const member = state.members.find((m) => m.id === pendingAuth.memberId);
+      if (!member) return;
+
+      if (!member.faceSignature) {
+        showToast("등록된 얼굴이 없습니다. 4자리 PIN으로 인증해 주세요.");
+        switchAuthTab("pin");
+        return;
+      }
+
+      const video = document.getElementById("authVideo");
+      if (!video.videoWidth) {
+        showToast("카메라 화면이 아직 준비되지 않았습니다.");
+        return;
+      }
+
+      const currentSig = extractFaceSignature(video);
+      const score = computeSimilarity(member.faceSignature, currentSig);
+
+      if (score >= 0.72) {
+        await completeAttendance(member, pendingAuth.action, "얼굴인식");
+      } else {
+        showToast(`얼굴 일치도가 낮습니다 (${Math.round(score * 100)}%). PIN으로 인증해 주세요.`);
+      }
+    });
+
+    function updatePinDisplay() {
+      document.getElementById("pinDisplay").textContent =
+        Array.from({ length: 4 }, (_, i) => (i < enteredPin.length ? "●" : "○")).join(" ");
+    }
+
+    document.getElementById("keypad").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-key]");
+      if (!btn || !pendingAuth) return;
+      const key = btn.dataset.key;
+
+      if (key === "clear") {
+        enteredPin = "";
+        updatePinDisplay();
+        return;
+      }
+      if (key === "back") {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDisplay();
+        return;
+      }
+      if (enteredPin.length >= 4) return;
+      enteredPin += key;
+      updatePinDisplay();
+
+      if (enteredPin.length === 4) {
+        const member = state.members.find((m) => m.id === pendingAuth.memberId);
+        if (member && enteredPin === member.pin) {
+          await completeAttendance(member, pendingAuth.action, "PIN");
+        } else {
+          showToast("PIN 번호가 일치하지 않습니다.");
+          enteredPin = "";
+          updatePinDisplay();
+        }
+      }
+    });
+
+    async function completeAttendance(member, action, methodLabel) {
+      const today = getTodayKey();
+      const timeStr = getNowTimeStr();
+      if (!state.recordsByDate[today]) state.recordsByDate[today] = {};
+      if (!state.recordsByDate[today][member.id]) state.recordsByDate[today][member.id] = {};
+
+      if (action === "in") {
+        state.recordsByDate[today][member.id].checkIn = timeStr;
+      } else {
+        state.recordsByDate[today][member.id].checkOut = timeStr;
+      }
+
+      saveState();
+      renderMembers();
+
+      const actionKor = action === "in" ? "출석" : "퇴실";
+      const emoji = action === "in" ? "🟢" : "🔴";
+      await sendDiscord(`${emoji} **[${actionKor} 알림]** **${member.name}** 님이 **${timeStr}**에 ${actionKor}했습니다. (${methodLabel})`);
+
+      stopCamera();
+      pendingAuth = null;
+      document.getElementById("authModal").classList.remove("open");
+      showToast(`${member.name}님 ${timeStr} ${actionKor} 완료`);
+    }
+
+    /* 관리자 설정 */
+    let draftMembers = [];
+
+    document.getElementById("btnAdmin").addEventListener("click", () => {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminLoginView").style.display = "grid";
+      document.getElementById("adminSettingsView").style.display = "none";
+      document.getElementById("adminModal").classList.add("open");
+    });
+
+    document.getElementById("closeAdminModal").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+    });
+
+    document.getElementById("btnAdminLogin").addEventListener("click", () => {
+      if (document.getElementById("adminPassInput").value !== state.adminPass) {
+        showToast("비밀번호가 올바르지 않습니다.");
+        return;
+      }
+      document.getElementById("adminLoginView").style.display = "none";
+      document.getElementById("adminSettingsView").style.display = "grid";
+
+      document.getElementById("cfgWebhook").value = state.webhookUrl || "";
+      document.getElementById("cfgDdayTitle").value = state.ddayTitle || "";
+      document.getElementById("cfgDdayDate").value = state.ddayDate || "";
+      document.getElementById("cfgNewAdminPass").value = "";
+      draftMembers = structuredClone(state.members);
+
+      renderAdminNotices();
+      renderAdminMembers();
+    });
+
+    function renderAdminNotices() {
+      const box = document.getElementById("adminNoticeList");
+      if (!state.notices.length) {
+        box.innerHTML = `<div style="color: var(--muted); font-size: 0.88rem;">등록된 공지가 없습니다.</div>`;
+        return;
+      }
+      box.innerHTML = state.notices.map((n) => `
+        <div class="notice-admin-item">
+          <span style="font-size: 0.9rem; word-break: break-all;">${escapeHtml(n.text)}</span>
+          <button type="button" class="small danger" onclick="deleteNotice('${escapeHtml(n.id)}')">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    window.deleteNotice = function(id) {
+      state.notices = state.notices.filter((n) => n.id !== id);
+      saveState();
+      renderNotices();
+      renderAdminNotices();
+    };
+
+    document.getElementById("btnAddNotice").addEventListener("click", async () => {
+      const input = document.getElementById("newNoticeInput");
+      const text = input.value.trim();
+      if (!text) {
+        showToast("공지 내용을 입력해 주세요.");
+        return;
+      }
+      const now = new Date();
+      const stamp = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const newItem = { id: `n_${Date.now()}`, text, createdAt: stamp };
+      state.notices.unshift(newItem);
+      saveState();
+      renderNotices();
+      renderAdminNotices();
+      input.value = "";
+
+      const ok = await sendDiscord(`📢 **[새 공지사항]**\n${text}`);
+      if (ok) showToast("공지 등록 및 디스코드 알림 발송 완료");
+    });
+
+    function syncDraftFromDom() {
+      const cards = Array.from(document.querySelectorAll("#memberAdminList .member-admin-card"));
+      draftMembers = cards.map((card, idx) => {
+        const base = draftMembers[idx] || { faceData: null, faceSignature: null };
+        return {
+          id: base.id || `m_${Date.now()}_${idx}`,
+          name: card.querySelector(".m-name").value.trim(),
+          pin: card.querySelector(".m-pin").value.trim().replace(/\D/g, "").slice(0, 4).padEnd(4, "0"),
+          faceData: base.faceData || null,
+          faceSignature: base.faceSignature || null
+        };
+      });
+    }
+
+    function renderAdminMembers() {
+      const container = document.getElementById("memberAdminList");
+      container.innerHTML = "";
+      draftMembers.forEach((m, idx) => {
+        const card = document.createElement("div");
+        card.className = "member-admin-card";
+        card.innerHTML = `
+          <div class="member-admin-top">
+            <input type="text" class="m-name" placeholder="이름" value="${escapeHtml(m.name)}" />
+            <input type="text" class="m-pin" placeholder="PIN 4자리" maxlength="4" value="${escapeHtml(m.pin)}" />
+            <button type="button" class="small danger m-del">삭제</button>
+          </div>
+          <div class="member-admin-bottom">
+            <span style="font-size: 0.84rem; color: var(--muted);">
+              ${m.faceSignature ? "✅ 얼굴 등록됨" : "얼굴 미등록"}
+            </span>
+            <button type="button" class="small primary m-enroll">📷 얼굴 등록</button>
+          </div>
+        `;
+        card.querySelector(".m-del").addEventListener("click", () => {
+          syncDraftFromDom();
+          draftMembers.splice(idx, 1);
+          renderAdminMembers();
+        });
+        card.querySelector(".m-enroll").addEventListener("click", () => {
+          syncDraftFromDom();
+          openEnrollModal(idx);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnAddMember").addEventListener("click", () => {
+      syncDraftFromDom();
+      draftMembers.push({
+        id: `m_${Date.now()}_${draftMembers.length}`,
+        name: "",
+        pin: "0000",
+        faceData: null,
+        faceSignature: null
+      });
+      renderAdminMembers();
+    });
+
+    async function openEnrollModal(idx) {
+      pendingEnrollIndex = idx;
+      const target = draftMembers[idx];
+      document.getElementById("enrollModalTitle").textContent = `${target?.name || "인원"} 얼굴 등록`;
+      document.getElementById("enrollModal").classList.add("open");
+      await startCamera(document.getElementById("enrollVideo"));
+    }
+
+    document.getElementById("closeEnrollModal").addEventListener("click", () => {
+      stopCamera();
+      pendingEnrollIndex = null;
+      document.getElementById("enrollModal").classList.remove("open");
+    });
+
+    document.getElementById("btnCaptureEnroll").addEventListener("click", () => {
+      if (pendingEnrollIndex === null) return;
+      const video = document.getElementById("enrollVideo");
+      if (!video.videoWidth) {
+        showToast("카메라 화면이 준비되지 않았습니다.");
+        return;
+      }
+      const sig = extractFaceSignature(video);
+      const photoCanvas = document.getElementById("photoCanvas");
+      const pctx = photoCanvas.getContext("2d");
+      pctx.drawImage(video, 0, 0, photoCanvas.width, photoCanvas.height);
+
+      draftMembers[pendingEnrollIndex].faceSignature = sig;
+      draftMembers[pendingEnrollIndex].faceData = photoCanvas.toDataURL("image/jpeg", 0.7);
+
+      stopCamera();
+      pendingEnrollIndex = null;
+      document.getElementById("enrollModal").classList.remove("open");
+      renderAdminMembers();
+      showToast("얼굴이 저장되었습니다. '저장 후 닫기'를 눌러 반영하세요.");
+    });
+
+    document.getElementById("btnSaveAdmin").addEventListener("click", () => {
+      syncDraftFromDom();
+      const validMembers = draftMembers.filter((m) => m.name);
+      if (!validMembers.length) {
+        showToast("최소 1명 이상의 이름을 입력해 주세요.");
+        return;
+      }
+
+      state.webhookUrl = document.getElementById("cfgWebhook").value.trim();
+      state.ddayTitle = document.getElementById("cfgDdayTitle").value.trim() || "목표 일정";
+      state.ddayDate = document.getElementById("cfgDdayDate").value || getDefaultTargetDate();
+      state.members = validMembers;
+
+      const newPass = document.getElementById("cfgNewAdminPass").value.trim();
+      if (newPass) state.adminPass = newPass;
+
+      saveState();
+      updateClockAndDday();
+      renderMembers();
+      document.getElementById("adminModal").classList.remove("open");
+      showToast("설정이 저장되었습니다.");
+    });
+
+    document.getElementById("btnResetToday").addEventListener("click", () => {
+      const today = getTodayKey();
+      delete state.recordsByDate[today];
+      saveState();
+      renderMembers();
+      showToast("오늘 출·퇴실 기록을 초기화했습니다.");
+    });
+
+    updateClockAndDday();
+    renderNotices();
+    renderMembers();
+    setInterval(updateClockAndDday, 1000);
+  </script>
+</body>
+</html>
